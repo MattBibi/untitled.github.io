@@ -1,0 +1,134 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #fff;
+  background: #000;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+main {
+  --brand: clamp(34px, 3.4vw, 74px);
+  --side: clamp(20px, 3.8vw, 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: url("door.png") center / 100% auto no-repeat;
+}
+h1, p { margin: 0 }
+img { display: block }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 4.4svh, 70px) var(--side) 0;
+}
+h1 img { width: clamp(132px, 12vw, 240px); height: auto; filter: invert(1) }
+button, a { color: inherit; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+#origin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: -6px;
+  padding: 6px;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(15px, 1.5vw, 28px);
+  letter-spacing: -.035em;
+}
+#origin img { width: clamp(29px, 2.35vw, 48px); height: auto; filter: invert(1) }
+#country {
+  position: absolute;
+  right: 100%;
+  padding: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(7px);
+  transition: opacity .22s ease, transform .28s ease-out;
+}
+#origin[aria-expanded="true"] #country {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+footer {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2.25svh, 36px);
+  padding-bottom: max(clamp(22px, 5svh, 80px), env(safe-area-inset-bottom));
+}
+footer p {
+  color: #ccc;
+  font-size: clamp(17px, 1.44vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.brands, .brands a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brands { gap: clamp(35px, 5vw, 100px) }
+.brands a { min-height: 44px }
+.brands img { height: var(--brand); width: auto }
+/* The three white slots in the source icon need to stay distinct. */
+.symbol { filter: grayscale(1) contrast(4) invert(1) }
+.brands .name {
+  height: calc(var(--brand) * .56);
+  margin-left: calc(var(--brand) * .16);
+  filter: brightness(0) invert(1);
+}
+.cloud { filter: grayscale(1) brightness(1.52) }
+.brands svg {
+  width: calc(var(--brand) * .43);
+  margin-left: calc(var(--brand) * .3);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform .25s ease;
+}
+.brands a:is(:hover, :focus-visible) svg { transform: translate(10%, -10%) }
+
+/* Fade the edge of the light into black beyond the photograph on wide screens. */
+@media (min-aspect-ratio: 43/25) {
+  main {
+    background-image: linear-gradient(to right, #000, transparent 12%), url("door.png");
+    background-size: 172dvh 100%, 172dvh auto;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  main { background-size: auto 83dvh; background-position: 53% 46% }
+}
+@media (max-width: 850px) {
+  main { --brand: min(6.4vw, clamp(26px, 6.15vw, 43px)) }
+  .brands { gap: 4vw }
+}
+@media (max-width: 520px) {
+  main { background-size: auto 75dvh; background-position: 53% 40% }
+  h1 img { width: 30vw }
+  footer { gap: 16px; padding-bottom: max(6svh, env(safe-area-inset-bottom)) }
+}
+@media (max-width: 365px) {
+  #country { font-size: 13px; padding-inline: 0 }
+}
+@media (max-width: 290px) {
+  #country { top: 100%; right: 0 }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  main {
+    --brand: min(6.4vw, clamp(26px, 6.5svh, 36px));
+    background-image: linear-gradient(to right, #000, transparent 12%), url("door.png");
+    background-size: 156.7dvh 100%, auto 98dvh;
+    background-position: center, center -4dvh;
+  }
+  footer { gap: 3px; padding-bottom: max(8px, env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #country, .brands svg { transition: none }
+}
